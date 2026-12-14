@@ -1,3 +1,4 @@
+import { db } from "../lib/db";
 import { Lesson, Challenge, ContentItem } from '../types';
 
 export const SKATE_IMAGE = "/__l5e/assets-v1/deab1f65-719c-4ef9-9f52-2ebbf9f6ec32/prototype-restaurant.jpg";

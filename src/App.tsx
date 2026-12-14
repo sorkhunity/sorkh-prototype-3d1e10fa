@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { db } from './lib/db';
 import { 
   Flame, Award, Trophy, Video, Users, ShoppingBag, ShieldCheck, 
   User, LogOut, LogIn, Menu, X, Play, CheckCircle2, Clock, Upload, 
@@ -415,15 +416,10 @@ export default function App() {
               <div className="flex items-center gap-3">
                 <button
                   onClick={() => setProfileModalOpen(true)}
-                  className="flex items-center gap-2.5 bg-[#7C3AED]/80 hover:bg-[#7C3AED]/80 border border-[#7C3AED]/50 px-4 py-2 rounded-xl transition-all"
+                  className="flex items-center gap-2 bg-[#7C3AED]/80 hover:bg-[#7C3AED]/90 border border-white/20 px-3.5 py-2 rounded-xl text-white font-bold text-sm"
                 >
-                  <div className="w-8 h-8 rounded-full bg-[#7C3AED] flex items-center justify-center text-white font-bold text-sm">
-                    {currentUser.name.charAt(0)}
-                  </div>
-                  <div className="text-start hidden sm:block">
-                    <span className="block text-xs font-bold text-white">{currentUser.name}</span>
-                    <span className="block text-[10px] text-[#EC4899]">{currentUser.profile?.xp || 150} XP</span>
-                  </div>
+                  <User className="w-4 h-4" />
+                  <span>پروفایل ({currentUser.name})</span>
                 </button>
               </div>
             ) : (
