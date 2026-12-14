@@ -1,3 +1,4 @@
+import { auth } from "./lib/db";
 import React, { useState, useEffect } from 'react';
 import { db } from './lib/db';
 import { 
@@ -54,6 +55,11 @@ export default function App() {
   // Content edit state for admin
   const [contentTitle, setContentTitle] = useState('');
   const [contentBody, setContentBody] = useState('');
+  const [contentKind, setContentKind] = useState<'text' | 'image' | 'video'>('text');
+  const [contentStatus, setContentStatus] = useState<'draft' | 'published'>('published');
+  const [editingContentId, setEditingContentId] = useState<string | null>(null);
+  const [uploadingMedia, setUploadingMedia] = useState(false);
+  const [mediaPreview, setMediaPreview] = useState<{ path?: string; url?: string; kind?: 'image' | 'video' } | null>(null);
   const [savingContent, setSavingContent] = useState(false);
 
   useEffect(() => {
