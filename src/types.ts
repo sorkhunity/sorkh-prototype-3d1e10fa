@@ -24,8 +24,8 @@ export interface Lesson {
   id: string;
   title: string;
   description: string;
-  category: 'تعادل' | 'پرش' | 'سرعت' | 'هاکی' | 'نمایش';
-  level: 'مبتدی' | 'متوسط' | 'پیشرفته';
+  category: 'balance' | 'jump' | 'speed' | 'hockey' | 'freestyle';
+  level: 'beginner' | 'intermediate' | 'advanced';
   duration: string;
   video_url: string;
   thumbnail: string;
@@ -37,7 +37,7 @@ export interface Challenge {
   id: string;
   title: string;
   description: string;
-  difficulty: 'مبتدی' | 'متوسط' | 'پیشرفته';
+  difficulty: 'beginner' | 'intermediate' | 'advanced';
   xp_reward: number;
   participants_count: number;
   deadline: string;
@@ -80,3 +80,35 @@ export interface ContentItem {
   status: 'draft' | 'published';
   created_at: string;
 }
+
+export const CATEGORY_LABELS: Record<string, string> = {
+  balance: 'تعادل',
+  jump: 'پرش',
+  speed: 'سرعت',
+  hockey: 'هاکی',
+  freestyle: 'نمایش'
+};
+
+export const LEVEL_LABELS: Record<string, string> = {
+  beginner: 'مبتدی',
+  intermediate: 'متوسط',
+  advanced: 'پیشرفته'
+};
+
+export const SPORT_LABELS: Record<string, string> = {
+  inline: 'اینلاین عمومی',
+  aggressive: 'اگرسیو',
+  hockey: 'هاکی روی اسکیت',
+  freestyle: 'فری‌استایل / نمایشی'
+};
+
+export const STATUS_LABELS: Record<string, string> = {
+  active: 'فعال',
+  suspended: 'مسدود شده',
+  pending: 'در انتظار',
+  approved: 'تأیید شده',
+  rejected: 'رد شده',
+  needs_revision: 'نیازمند اصلاح',
+  draft: 'پیش‌نویس',
+  published: 'منتشر شده'
+};

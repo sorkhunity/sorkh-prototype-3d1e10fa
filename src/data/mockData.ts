@@ -1,13 +1,13 @@
 import { Lesson, Challenge, ContentItem } from '../types';
 
-export const SKATE_IMAGE = "/__l5e/assets-v1/39a51904-644f-4f9c-ac36-a30b8805e1e0/prototype-fitness.jpg";
+export const SKATE_IMAGE = "/__l5e/assets-v1/deab1f65-719c-4ef9-9f52-2ebbf9f6ec32/prototype-restaurant.jpg";
 
 export const INITIAL_LESSONS: Omit<Lesson, 'id' | 'created_at'>[] = [
   {
     title: 'آموزش تعادل و توقف اولیه',
     description: 'یادگیری اصولی ایستادن روی اسکیت، حفظ تعادل بدن، و اجرای توقف تی (T-Stop) به ساده‌ترین روش.',
-    category: 'تعادل',
-    level: 'مبتدی',
+    category: 'balance',
+    level: 'beginner',
     duration: '۱۲ دقیقه',
     video_url: 'https://www.w3schools.com/html/mov_bbb.mp4',
     thumbnail: SKATE_IMAGE,
@@ -16,8 +16,8 @@ export const INITIAL_LESSONS: Omit<Lesson, 'id' | 'created_at'>[] = [
   {
     title: 'پرش مانع شهری و عبور از موانع',
     description: 'تسلط بر تکنیک پرش روی موانع کوچک، انعطاف زانوها و فرود نرم برای اسکیت‌سواری ایمن در شهر.',
-    category: 'پرش',
-    level: 'متوسط',
+    category: 'jump',
+    level: 'intermediate',
     duration: '۱۸ دقیقه',
     video_url: 'https://www.w3schools.com/html/mov_bbb.mp4',
     thumbnail: SKATE_IMAGE,
@@ -26,8 +26,8 @@ export const INITIAL_LESSONS: Omit<Lesson, 'id' | 'created_at'>[] = [
   {
     title: 'اسکیت هاکی: سرعت و تغییر مسیر ناگهانی',
     description: 'تکنیک‌های حرفه‌ای کنترل سرعت، چرخش‌های سریع ۹۰ و ۱۸۰ درجه و پاس‌کاری پایه در هاکی.',
-    category: 'هاکی',
-    level: 'پیشرفته',
+    category: 'hockey',
+    level: 'advanced',
     duration: '۲۵ دقیقه',
     video_url: 'https://www.w3schools.com/html/mov_bbb.mp4',
     thumbnail: SKATE_IMAGE,
@@ -36,8 +36,8 @@ export const INITIAL_LESSONS: Omit<Lesson, 'id' | 'created_at'>[] = [
   {
     title: 'حرکات نمایشی اینلاین و اسپین',
     description: 'چرخش روی دو چرخ (Toe Spin)، حرکت به عقب و تکنیک‌های تعادلی پیشرفته برای نمایش‌های خیابانی.',
-    category: 'نمایش',
-    level: 'پیشرفته',
+    category: 'freestyle',
+    level: 'advanced',
     duration: '۲۲ دقیقه',
     video_url: 'https://www.w3schools.com/html/mov_bbb.mp4',
     thumbnail: SKATE_IMAGE,
@@ -49,7 +49,7 @@ export const INITIAL_CHALLENGES: Omit<Challenge, 'id' | 'created_at'>[] = [
   {
     title: 'چالش پرش مانع شهری',
     description: 'از روی ۳ مانع با فاصله استاندارد عبور کنید، ویدئوی خود را آپلود کنید و ۵۰۰ امتیاز XP بگیرید!',
-    difficulty: 'متوسط',
+    difficulty: 'intermediate',
     xp_reward: 500,
     participants_count: 142,
     deadline: '۳ روز دیگر',
@@ -58,7 +58,7 @@ export const INITIAL_CHALLENGES: Omit<Challenge, 'id' | 'created_at'>[] = [
   {
     title: 'مسابقه تعادل روی یک پا (۵۰ متر)',
     description: 'بدون زمین خوردن ۵۰ متر را فقط با پای راست اسکیت کنید و رکورد خود را در جدول ثبت کنید.',
-    difficulty: 'مبتدی',
+    difficulty: 'beginner',
     xp_reward: 300,
     participants_count: 218,
     deadline: '۵ روز دیگر',
@@ -67,7 +67,7 @@ export const INITIAL_CHALLENGES: Omit<Challenge, 'id' | 'created_at'>[] = [
   {
     title: 'مارپیچ سرعتی بین ۶ مانع',
     description: 'سریع‌ترین زمان عبور از مارپیچ مخروطی را ثبت کنید و نشان طلای سرعت اسکیت‌لاین را ببرید.',
-    difficulty: 'پیشرفته',
+    difficulty: 'advanced',
     xp_reward: 750,
     participants_count: 89,
     deadline: 'امروز پایان می‌یابد',
@@ -124,7 +124,7 @@ export const INITIAL_CONTENT: Omit<ContentItem, 'id' | 'created_at'>[] = [
   }
 ];
 
-export async function seedDatabase() {
+export const seedDatabase = async (onError?: (msg: string) => void) => {
   try {
     const existingLessons = await db.query('skate_lessons', { limit: 1 });
     if (existingLessons.rows.length === 0) {
@@ -146,7 +146,8 @@ export async function seedDatabase() {
         await db.insert('skate_content', ct);
       }
     }
-  } catch (err) {
+  } catch (err: any) {
     console.error('Seed error:', err);
+    if (onError) onError('خطا در بارگذاری اولیه اطلاعات پایگاه داده.');
   }
-}
+};

@@ -103,12 +103,12 @@ export default function App() {
     let isMounted = true;
     async function loadData() {
       try {
-        const lRes = await db.query('skate_lessons', { order: { field: 'created_at', dir: 'desc' } });
-        const cRes = await db.query('skate_challenges', { order: { field: 'created_at', dir: 'desc' } });
-        const sRes = await db.query('skate_submissions', { order: { field: 'created_at', dir: 'desc' } });
-        const ctRes = await db.query('skate_content', { order: { field: 'created_at', dir: 'desc' } });
-        const pRes = await auth.listPurchases();
-        const uRes = currentUser?.role === 'owner' ? await auth.listUsers() : { rows: [] };
+        const lRes = await db.query('skate_lessons', { order: { field: 'created_at', dir: 'desc' } }).catch(() => ({ rows: [] }));
+        const cRes = await db.query('skate_challenges', { order: { field: 'created_at', dir: 'desc' } }).catch(() => ({ rows: [] }));
+        const sRes = await db.query('skate_submissions', { order: { field: 'created_at', dir: 'desc' } }).catch(() => ({ rows: [] }));
+        const ctRes = await db.query('skate_content', { order: { field: 'created_at', dir: 'desc' } }).catch(() => ({ rows: [] }));
+        const pRes = currentUser ? await auth.listPurchases().catch(() => []) : [];
+        const uRes = currentUser?.role === 'owner' ? await auth.listUsers().catch(() => ({ rows: [] })) : { rows: [] };
 
         if (isMounted) {
           setLessons(lRes.rows);
