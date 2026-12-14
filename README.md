@@ -1,2 +1,8 @@
-# sorkh-prototype-3d1e10fa
-آموزش اسکیت برای نوجوانان — built with Sorkh.app
+# آموزش اسکیت برای نوجوانان
+
+Built with Sorkh.app Make.
+
+```
+npm install
+npm run dev
+```

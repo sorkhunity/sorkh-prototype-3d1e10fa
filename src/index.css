@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
+
+:root {
+  --color-primary: #7C3AED;
+  --color-secondary: #EC4899;
+  --color-accent: #FAFAFA;
+}
+
+body {
+  font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+  background-color: #FAFAFA;
+  color: #7C3AED;
+  min-height: 100vh;
+  direction: rtl;
+  text-align: right;
+}
+
+@layer utilities {
+  .bg-primary-brand {
+    background-color: #7C3AED;
+  }
+  .text-primary-brand {
+    color: #7C3AED;
+  }
+  .border-primary-brand {
+    border-color: #7C3AED;
+  }
+  .bg-secondary-brand {
+    background-color: #EC4899;
+  }
+  .text-secondary-brand {
+    color: #EC4899;
+  }
+  .border-secondary-brand {
+    border-color: #EC4899;
+  }
+}
